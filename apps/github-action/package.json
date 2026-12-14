@@ -23,14 +23,17 @@
   "author": "Ashlr AI <mason@ashlr.ai>",
   "license": "MIT",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json --noEmit && node build.mjs",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run src",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@actions/github": "^6.0.1",
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
     "@binshield/analysis-types": "workspace:*"
   }
 }
