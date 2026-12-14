@@ -133,22 +133,21 @@ for f, j, w in new:
 bad += len(new)
 print(f"permission diff: {len(new)} widening(s)")
 
-if os.environ.get("PERMDIFF_BOOTSTRAP") != "1":
-    touched = gate_touched()
-    if touched:
-        try:
-            n, sha = resolve_pr()
-            who = approved(n, sha)
-        except Exception as e:
-            n, sha, who = None, None, None
-            print(f"::error::gate-file exception lookup failed closed: {type(e).__name__}: {e}")
-        if who:
-            print(f"gate files touched ({len(touched)}), approved for PR #{n} head {sha} by a comment from {who}")
-        else:
-            for f in touched:
-                print(f"::error file={f}::gate file changed without a Security approval comment for the exact head sha")
-            print(f"gate-file edit needs a PR comment line '{APPROVE} <full head sha>' from a trusted author, then a re-run")
-            bad += 1
+touched = gate_touched()
+if touched:
+    try:
+        n, sha = resolve_pr()
+        who = approved(n, sha)
+    except Exception as e:
+        n, sha, who = None, None, None
+        print(f"::error::gate-file exception lookup failed closed: {type(e).__name__}: {e}")
+    if who:
+        print(f"gate files touched ({len(touched)}), approved for PR #{n} head {sha} by a comment from {who}")
     else:
-        print("gate files: untouched")
+        for f in touched:
+            print(f"::error file={f}::gate file changed without a Security approval comment for the exact head sha")
+        print(f"gate-file edit needs a PR comment line '{APPROVE} <full head sha>' from a trusted author, then a re-run")
+        bad += 1
+else:
+    print("gate files: untouched")
 sys.exit(1 if bad else 0)
