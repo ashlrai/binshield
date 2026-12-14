@@ -115,7 +115,7 @@ def resolve_pr():
 
 def approved(n, sha):
     repo = os.environ["GITHUB_REPOSITORY"]
-    pat = re.compile(r"^\s*" + APPROVE + r"\s+" + sha + r"\s*$", re.M)
+    pat = re.compile(r"^[ 	]*" + APPROVE + r"[ 	]+" + sha + r"[ 	]*$", re.M)
     page = 1
     while True:
         batch = api(f"/repos/{repo}/issues/{n}/comments?per_page=100&page={page}")

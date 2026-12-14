@@ -57,14 +57,7 @@ jobs:
           py=/usr/bin/python3
           "${py}" -c 'import yaml' || { echo "::error::PyYAML is missing from the runner image python3"; exit 1; }
           checker=.github/tests/permission-diff/permdiff.py
-          if git cat-file -e "${base}:${checker}" 2>/dev/null; then
-            # The base copy runs, so a PR cannot change the rules that judge it.
-            git show "${base}:${checker}" > "${RUNNER_TEMP}/permdiff.py"
-            "${py}" "${RUNNER_TEMP}/permdiff.py" "${base}" "${HEAD_SHA}"
-          else
-            # Bootstrap only: the base predates permdiff.py. Run the base
-            # check.sh, then this head's permdiff.py widening rules.
-            git show "${base}:.github/tests/permission-diff/check.sh" > "${RUNNER_TEMP}/check.sh"
-            bash "${RUNNER_TEMP}/check.sh" "${base}" "${HEAD_SHA}"
-            PERMDIFF_BOOTSTRAP=1 "${py}" "${checker}" "${base}" "${HEAD_SHA}"
-          fi
+          # The base copy runs, so a PR cannot change the rules that judge it.
+          # A base without permdiff.py fails closed (git show exits nonzero).
+          git show "${base}:${checker}" > "${RUNNER_TEMP}/permdiff.py"
+          "${py}" "${RUNNER_TEMP}/permdiff.py" "${base}" "${HEAD_SHA}"
