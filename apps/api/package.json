@@ -18,7 +18,7 @@
     "@binshield/risk-engine": "workspace:*",
     "@binshield/supply-chain-health": "workspace:*",
     "@supabase/supabase-js": "^2.56.0",
-    "hono": "^4.12.34",
+    "hono": "^4.13.16",
     "stripe": "^22.1.1"
   },
   "devDependencies": {
