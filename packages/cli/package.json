@@ -39,6 +39,6 @@
     "@binshield/package-intelligence": "workspace:*"
   },
   "devDependencies": {
-    "vitest": "^3.2.6"
+    "vitest": "^4.1.11"
   }
 }
