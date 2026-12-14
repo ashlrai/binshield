@@ -1,9 +1,12 @@
 name: Workflow permission diff
 
-# Fails when a change to .github/workflows widens authority: a new
-# pull_request_target or workflow_run trigger, id-token write, write-all, or a
-# new "<scope>: write" permission. Runs on every pull_request, merge_group and
-# push to main, no paths filter, so the required check always reports.
+# Fails when a change to .github/workflows widens authority (parsed YAML, per
+# job effective write scopes, pull_request_target or workflow_run triggers,
+# secrets: inherit), or when it touches a gate file (secret-shape and
+# permission-diff workflows and their .github/tests folders) without a
+# Security approval comment naming the exact PR head sha. The checker runs
+# from the base ref. Runs on every pull_request, merge_group and push to
+# main, no paths filter, so the required check always reports.
 on:
   push:
     branches: [main]
@@ -24,6 +27,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,6 +38,10 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          QUEUE_REF: ${{ github.event.merge_group.head_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ -z "${BASE_SHA}" ] || [ "${BASE_SHA}" = "0000000000000000000000000000000000000000" ]; then
@@ -46,4 +54,17 @@ jobs:
             git fetch --no-tags origin "${HEAD_SHA}"
           fi
           base="$(git merge-base "${BASE_SHA}" "${HEAD_SHA}")"
-          bash .github/tests/permission-diff/check.sh "${base}" "${HEAD_SHA}"
+          py=/usr/bin/python3
+          "${py}" -c 'import yaml' || { echo "::error::PyYAML is missing from the runner image python3"; exit 1; }
+          checker=.github/tests/permission-diff/permdiff.py
+          if git cat-file -e "${base}:${checker}" 2>/dev/null; then
+            # The base copy runs, so a PR cannot change the rules that judge it.
+            git show "${base}:${checker}" > "${RUNNER_TEMP}/permdiff.py"
+            "${py}" "${RUNNER_TEMP}/permdiff.py" "${base}" "${HEAD_SHA}"
+          else
+            # Bootstrap only: the base predates permdiff.py. Run the base
+            # check.sh, then this head's permdiff.py widening rules.
+            git show "${base}:.github/tests/permission-diff/check.sh" > "${RUNNER_TEMP}/check.sh"
+            bash "${RUNNER_TEMP}/check.sh" "${base}" "${HEAD_SHA}"
+            PERMDIFF_BOOTSTRAP=1 "${py}" "${checker}" "${base}" "${HEAD_SHA}"
+          fi
