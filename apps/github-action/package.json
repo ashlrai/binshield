@@ -29,7 +29,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "esbuild": "0.27.4"
+    "esbuild": "0.28.1"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
