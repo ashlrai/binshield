@@ -22,7 +22,7 @@
     "@binshield/risk-engine": "workspace:*",
     "@binshield/feed-sync-engine": "workspace:*",
     "@binshield/supply-chain-health": "workspace:*",
-    "tsx": "^4.19.3"
+    "tsx": "^4.23.16"
   },
   "devDependencies": {}
 }
