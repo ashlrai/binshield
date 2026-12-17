@@ -17,12 +17,12 @@
     "@binshield/package-intelligence": "workspace:*",
     "@binshield/risk-engine": "workspace:*",
     "@binshield/supply-chain-health": "workspace:*",
-    "@supabase/supabase-js": "^2.56.0",
+    "@supabase/supabase-js": "^2.120.0",
     "hono": "^4.13.16",
     "stripe": "^23.3.0"
   },
   "devDependencies": {
     "@hono/node-server": "^2.1.6",
-    "tsx": "^4.19.3"
+    "tsx": "^4.23.16"
   }
 }
