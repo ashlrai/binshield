@@ -4,10 +4,8 @@
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-BinShield uses GitHub's private vulnerability reporting as the primary channel.
-Open the **Security** tab on this repository and click **"Report a vulnerability"**.
-
-If you prefer email, contact **security@binshield.dev**. We will acknowledge
+[Report a vulnerability privately on GitHub](https://github.com/ashlrai/binshield/security/advisories/new).
+If you cannot use GitHub, email [mason@ashlr.ai](mailto:mason@ashlr.ai). We will acknowledge
 your report within 2 business days and aim to provide an initial assessment
 within 5 business days.
 
