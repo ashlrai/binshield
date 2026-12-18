@@ -439,3 +439,29 @@ describe("help", () => {
     expect(text).toContain("config.json");
   });
 });
+
+// ---------------------------------------------------------------------------
+// Workflow template (binshield init)
+// ---------------------------------------------------------------------------
+
+describe("WORKFLOW_TEMPLATE", () => {
+  it("uses the published GitHub Action instead of npx @binshield/cli", async () => {
+    const { WORKFLOW_TEMPLATE } = await import("./workflow.js");
+    const yaml = WORKFLOW_TEMPLATE("high");
+
+    expect(yaml).toContain("uses: ashlrai/binshield/apps/github-action@v1");
+    expect(yaml).toContain("fail-on: high");
+    expect(yaml).toContain("api-key: ${{ secrets.BINSHIELD_API_KEY }}");
+    expect(yaml).toContain("permissions:\n  contents: read");
+    expect(yaml).not.toContain("npx");
+    expect(yaml).not.toContain("@binshield/cli");
+  });
+
+  it("interpolates custom fail-on threshold", async () => {
+    const { WORKFLOW_TEMPLATE } = await import("./workflow.js");
+    const yaml = WORKFLOW_TEMPLATE("medium");
+
+    expect(yaml).toContain("fail-on: medium");
+    expect(yaml).not.toContain("fail-on: high");
+  });
+});

@@ -141,14 +141,15 @@ CLI flag  >  BINSHIELD_API_KEY / BINSHIELD_API_URL env  >  ~/.binshield/config.j
 
 ## CI integration
 
-> **Coming soon** (needs the npm publish). For CI today, use the [GitHub Action](../../apps/github-action/README.md).
+Use the [GitHub Action](../../apps/github-action/README.md):
 
 ```yaml
 # .github/workflows/binshield.yml  (or: binshield init)
-- name: BinShield supply-chain audit
-  run: npx --yes @binshield/cli audit --ci --fail-on high
-  env:
-    BINSHIELD_API_KEY: ${{ secrets.BINSHIELD_API_KEY }}
+- name: Run BinShield audit
+  uses: ashlrai/binshield/apps/github-action@v1
+  with:
+    fail-on: high
+    api-key: ${{ secrets.BINSHIELD_API_KEY }}
 ```
 
 Or generate it with `binshield init`.
