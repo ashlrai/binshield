@@ -215,7 +215,7 @@ ${bold("USAGE")}
 
 ${bold("WHAT IT DOES")}
   Creates .github/workflows/binshield.yml in the current project.
-  The workflow runs ${cyan("binshield audit --ci")} on every push and pull request,
+  The workflow runs ${cyan("ashlrai/binshield/apps/github-action@v1")} on every push and pull request,
   blocking merges when supply-chain risk is detected.
 
 ${bold("FLAGS")}

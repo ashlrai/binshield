@@ -52,6 +52,7 @@ import {
   parseLockfile,
   auditLockfileNames,
 } from "@binshield/package-intelligence";
+import { WORKFLOW_TEMPLATE } from "./workflow.js";
 
 // ---------------------------------------------------------------------------
 // Risk ordering
@@ -459,34 +460,6 @@ async function handleScanLockfile(): Promise<void> {
 // ---------------------------------------------------------------------------
 // init — scaffold GitHub Actions workflow
 // ---------------------------------------------------------------------------
-
-const WORKFLOW_TEMPLATE = (failOn: string) => `# BinShield — binary supply-chain security
-# Scaffolded by: binshield init
-# Docs: https://binshield.dev/docs/github-actions
-
-name: BinShield Security Scan
-
-on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
-
-permissions:
-  contents: read
-
-jobs:
-  binshield:
-    name: Supply-chain audit
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Run BinShield audit
-        run: npx --yes @binshield/cli audit --ci --fail-on ${failOn}
-        env:
-          BINSHIELD_API_KEY: \${{ secrets.BINSHIELD_API_KEY }}
-`;
 
 async function handleInit(): Promise<void> {
   if (flags.help) {
