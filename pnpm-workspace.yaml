@@ -1,3 +1,12 @@
 packages:
   - apps/*
   - packages/*
+
+overrides:
+  "browserslist@<=4.28.6": "^4.28.7"
+  "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1"
+  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
+  "postcss-selector-parser@>=7.0.0 <7.1.6": "^7.1.6"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "terser@>=5.0.0 <5.51.3": "^5.51.3"
+  "vite": "^7.3.8"
